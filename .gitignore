@@ -1,0 +1,6 @@
+# HAR network captures (may contain cookies / personal browsing data)
+*.har
+
+# OS / editor noise
+.DS_Store
+node_modules/

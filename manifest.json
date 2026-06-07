@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Wörter",
+  "version": "1.0.0",
+  "description": "Select any German word to see its forms, meaning, and translation.",
+  "permissions": [],
+  "host_permissions": [
+    "https://www.woerter.net/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "exclude_matches": [
+      "*://*.woerter.net/*",
+      "*://*.verbformen.com/*"
+    ],
+    "all_frames": true,
+    "js": [
+      "content/card.js",
+      "content/selection-handler.js",
+      "content/parser.js",
+      "content/index.js"
+    ]
+  }],
+  "icons": {
+    "48": "assets/icon.svg",
+    "128": "assets/icon.svg"
+  }
+}
