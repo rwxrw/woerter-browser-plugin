@@ -92,6 +92,20 @@ window.WoerterCard = (() => {
 
     .translation { color: #2563eb; font-weight: 500; }
 
+    /* ── Source attribution ── */
+    .source {
+      padding: 7px 12px;
+      border-top: 1px solid #eef2f7;
+      text-align: right;
+      font-size: 10px;
+      color: #9ca3af;
+    }
+    .source a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+    .source a:hover { color: #2563eb; text-decoration: underline; }
+
     /* ── States ── */
     .loading, .error {
       padding: 20px 16px;
@@ -177,7 +191,8 @@ window.WoerterCard = (() => {
             <button class="close-btn" aria-label="Schließen">✕</button>
           </div>
         </div>
-        <div class="body">${buildBody(data)}</div>`;
+        <div class="body">${buildBody(data)}</div>
+        ${buildSource(word)}`;
     }
 
     applyPosition(card, triggerRect);
@@ -234,6 +249,11 @@ window.WoerterCard = (() => {
     }
 
     return html;
+  }
+
+  function buildSource(word) {
+    const url = `https://www.woerter.net/?w=${encodeURIComponent(String(word).toLowerCase())}`;
+    return `<div class="source">Daten © <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">woerter.net</a></div>`;
   }
 
   function esc(str) {

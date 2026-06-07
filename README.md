@@ -5,6 +5,8 @@ German word on any webpage, click the floating **W** icon, and get a card with
 the word's grammatical forms, meaning, synonyms, an example sentence, and an
 English translation. Data is scraped live from [woerter.net](https://www.woerter.net).
 
+![Wörter demo — select a German word, click the W icon, read the card](assets/demo.gif)
+
 ## Features
 
 - **Select-to-lookup** — highlight a German word and a small **W** trigger icon
